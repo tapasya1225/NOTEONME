@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Online Notepad - NoteOnMe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="notepad-container">
+
+<h2 class="notepad-title">Online Notepad</h2>
+
+<!-- MENU BAR -->
+
+<div class="menu-bar">
+
+<span>File</span>
+<span>Edit</span>
+<span>Insert</span>
+<span>View</span>
+<span>Help</span>
+
+</div>
+
+<!-- TOOLBAR -->
+
+<div class="toolbar">
+
+<button onclick="formatText('bold')"><b>B</b></button>
+
+<button onclick="formatText('italic')"><i>I</i></button>
+
+<button onclick="formatText('underline')"><u>U</u></button>
+
+<select onchange="changeFont(this.value)">
+<option value="">Font Family</option>
+
+<option value="Arial">Arial</option>
+<option value="Times New Roman">Times New Roman</option>
+<option value="Courier New">Courier New</option>
+<option value="Verdana">Verdana</option>
+
+<!-- Decorative Fonts -->
+
+<option value="Algerian">Algerian</option>
+<option value="Impact">Impact</option>
+<option value="Georgia">Georgia</option>
+
+<!-- Cursive / Stylish Fonts -->
+
+<option value="Brush Script MT">Brush Script</option>
+<option value="Lucida Handwriting">Lucida Handwriting</option>
+<option value="Segoe Script">Segoe Script</option>
+
+<!-- Clean Modern Fonts -->
+
+<option value="Calibri">Calibri</option>
+<option value="Cambria">Cambria</option>
+<option value="Trebuchet MS">Trebuchet MS</option>
+
+</select>
+
+<select onchange="changeSize(this.value)">
+<option value="">Font Sizes</option>
+<option value="3">Normal</option>
+<option value="4">Medium</option>
+<option value="5">Large</option>
+<option value="6">Extra Large</option>
+</select>
+
+<button onclick="saveNote()">💾 Save</button>
+
+</div>
+
+<!-- EDITOR AREA -->
+
+<div id="editor" contenteditable="true" class="editor-area">
+
+Start writing your notes here...
+
+</div>
+
+</div>
+
+<script src="notes.js"></script>
+
+</body>
+</html>

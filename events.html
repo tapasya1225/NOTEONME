@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Events</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* PAGE TITLE */
+
+.event-title{
+text-align:center;
+margin-top:60px;
+font-size:40px;
+color:white;
+}
+
+/* INPUT CONTAINER */
+
+.event-container{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+/* INPUT FIELDS */
+
+.event-container input{
+padding:10px;
+border-radius:5px;
+border:none;
+}
+
+/* BUTTON */
+
+.event-container button{
+padding:10px 15px;
+background:#ff6ec4;
+border:none;
+border-radius:5px;
+color:white;
+cursor:pointer;
+}
+
+/* EVENT LIST */
+
+#eventList{
+list-style:none;
+margin-top:40px;
+width:400px;
+margin-left:auto;
+margin-right:auto;
+}
+
+/* EVENT ITEM */
+
+#eventList li{
+background:rgba(255,255,255,0.15);
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 class="event-title">Event Reminder</h1>
+
+<div class="event-container">
+
+<input type="text" id="eventName" placeholder="Event name">
+
+<input type="date" id="eventDate">
+
+<input type="time" id="eventTime">
+
+<button onclick="addEvent()">Add Event</button>
+
+</div>
+
+<ul id="eventList"></ul>
+
+
+<script>
+
+function addEvent(){
+
+let name = document.getElementById("eventName").value;
+let date = document.getElementById("eventDate").value;
+let time = document.getElementById("eventTime").value;
+
+if(name === "" || date === "" || time === ""){
+alert("Please fill all fields");
+return;
+}
+
+let eventList = document.getElementById("eventList");
+
+let li = document.createElement("li");
+
+li.innerText = name + " - " + date + " " + time;
+
+eventList.appendChild(li);
+
+/* clear fields */
+
+document.getElementById("eventName").value="";
+document.getElementById("eventDate").value="";
+document.getElementById("eventTime").value="";
+
+}
+
+</script>
+
+</body>
+</html>
+
